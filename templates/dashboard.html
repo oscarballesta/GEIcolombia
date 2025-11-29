@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEI Colombia - Tablero</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo GEI Colombia" class="logo">
+                <h1>GEI Colombia - Tablero de Emisiones</h1>
+            </div>
+            <a href="{{ url_for('index') }}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio
+            </a>
+        </header>
+        
+        <main>
+            <div class="dashboard-controls">
+                <div class="filter-group">
+                    <label for="region-filter">Filtrar por Región:</label>
+                    <select id="region-filter">
+                        <option value="all">Todas las regiones</option>
+                        <option value="ANDINA">Andina</option>
+                        <option value="CARIBE">Caribe</option>
+                        <option value="PACIFICA">Pacífica</option>
+                        <option value="ORINOQUIA">Orinoquía</option>
+                        <option value="AMAZONIA">Amazonía</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="year-filter">Filtrar por Año:</label>
+                    <select id="year-filter">
+                        <option value="all">Todos los años</option>
+                        <!-- Los años se cargarán dinámicamente -->
+                    </select>
+                </div>
+            </div>
+            
+            <div class="data-container">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3>Total Emisiones</h3>
+                        <p id="total-emisiones">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Regiones</h3>
+                        <p id="total-regiones">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Años</h3>
+                        <p id="total-anos">0</p>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="emisiones-table">
+                        <thead>
+                            <tr>
+                                <th>Año</th>
+                                <th>Región</th>
+                                <th>Contaminante</th>
+                                <th>Valor (Gg CO2)</th>
+                                <th>Unidad</th>
+                                <th>Sector IPCC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart">
+                        <canvas id="emisiones-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

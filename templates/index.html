@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEI Colombia - Inicio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo GEI Colombia" class="logo">
+                <h1>GEI Colombia</h1>
+            </div>
+        </header>
+        
+        <main>
+            <div class="globe-container">
+                <div id="globe"></div>
+            </div>
+            
+            <div class="dashboard-link">
+                <a href="{{ url_for('dashboard') }}" class="btn-dashboard">
+                    Ver Tablero de Emisiones
+                </a>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Sistema de Monitoreo de Emisiones de Gases de Efecto Invernadero - Colombia</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/globe.js') }}"></script>
+</body>
+</html>
